@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kosu Manda 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(-45deg,#ff4e88,#ff9a9e,#ff6a88,#ff99ac);
+background-size:400% 400%;
+animation: gradientMove 10s ease infinite;
+overflow:hidden;
+color:white;
+}
+
+/* LIVE BACKGROUND */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* FLOATING HEARTS */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation: floatUp 6s linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) scale(1);}
+100%{transform:translateY(-110vh) scale(1.5);}
+}
+
+.center{text-align:center;}
+
+/* INPUT + BUTTON */
+input{
+padding:12px;
+border:none;
+border-radius:25px;
+margin-top:15px;
+width:250px;
+text-align:center;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+#page1,#storyPage{display:none;}
+
+.buttons{
+position:relative;
+width:300px;
+margin:auto;
+height:80px;
+margin-top:40px;
+}
+
+#yes{
+background:white;
+color:#ff4e88;
+position:absolute;
+left:0;
+}
+
+#no{
+background:black;
+color:white;
+position:absolute;
+right:0;
+}
+
+/* STORY */
+#storyPage{
+flex-direction:column;
+max-width:850px;
+padding:20px;
+}
+
+.line{
+opacity:0;
+font-size:22px;
+margin:15px 0;
+animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* FIREWORK */
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(20);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<!-- UNLOCK -->
+<div id="unlockPage" class="center">
+<h1>Kosu Manda 💖 Unlock to Enter</h1>
+<p><b>Hint:</b> Namma secret ah use panra action etha mean panum? 😉</p>
+<input type="password" id="password" placeholder="Enter Answer">
+<br>
+<button onclick="checkPassword()">Unlock 💘</button>
+</div>
+
+<!-- VALENTINE QUESTION -->
+<div id="page1" class="center">
+<h1>Kosu Manda 💖<br>Will You Be My Valentine? 💘</h1>
+<div class="buttons">
+<button id="yes">Yes 💖</button>
+<button id="no">No 😢</button>
+</div>
+</div>
+
+<!-- STORY PAGE -->
+<div id="storyPage" class="center"></div>
+
+<script>
+
+/* FLOATING HEARTS */
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*3+4)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+
+/* PASSWORD */
+function checkPassword(){
+let pass=document.getElementById("password").value;
+if(pass.toLowerCase()=="kiss"){
+document.getElementById("unlockPage").style.display="none";
+document.getElementById("page1").style.display="block";
+document.getElementById("bgMusic").play();
+}else{
+alert("Wrong Answer 😜");
+}
+}
+
+/* NO ESCAPE */
+let noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",moveNo);
+function moveNo(){
+let x=Math.random()*(window.innerWidth-150);
+let y=Math.random()*(window.innerHeight-100);
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+/* YES CLICK */
+document.getElementById("yes").onclick=function(){
+document.getElementById("page1").style.display="none";
+let story=document.getElementById("storyPage");
+story.style.display="flex";
+startStory();
+}
+
+/* STORY FLOW */
+function startStory(){
+
+let lines=[
+"Kosu Manda 💖 First time namma meet pannadhu... just flow la dhaan...",
+"Ana andha small moment... en life ah change panniduchu...",
+"Poga poga neriya struggles vandhuchu...",
+"Ana namma rendu perum support pannom...",
+"Naa expect panala namma love panni onna seruvom nu...",
+"Aana ipo unna vida enaku edhuvum mukkiyam illa Kosu Manda...",
+"Future la neriya problems varalam...",
+"Naa epovume unkooda irupen...",
+"Neeyum enkooda irukanum nu aasai padren...",
+"Nalla yosichu enaku OK solu Kosu Manda 💍"
+];
+
+let story=document.getElementById("storyPage");
+
+lines.forEach((text,index)=>{
+let line=document.createElement("div");
+line.className="line";
+line.style.animationDelay=(index*2)+"s";
+line.innerText=text;
+story.appendChild(line);
+});
+
+/* BUTTONS AFTER STORY */
+setTimeout(()=>{
+
+let okBtn=document.createElement("button");
+okBtn.innerText="💖 Enaku OK";
+okBtn.style.background="white";
+okBtn.style.color="#ff4e88";
+okBtn.onclick=function(){
+story.innerHTML="<h1>I Love You Kosu Manda 😍💖 Forever 💍</h1>";
+fireworks();
+};
+
+let thinkBtn=document.createElement("button");
+thinkBtn.innerText="🤔 Naa Yosikanum";
+thinkBtn.onmouseover=function(){
+thinkBtn.innerText="Enna yosikra Kosu Manda? 😏";
+};
+thinkBtn.onmouseout=function(){
+thinkBtn.innerText="🤔 Naa Yosikanum";
+};
+
+let noBtn2=document.createElement("button");
+noBtn2.innerText="No";
+noBtn2.style.background="black";
+noBtn2.style.color="white";
+noBtn2.onmouseover=function(){
+noBtn2.innerText="No solla mata nu enaku theriyum 😌";
+let x=Math.random()*(window.innerWidth-150);
+let y=Math.random()*(window.innerHeight-100);
+noBtn2.style.position="fixed";
+noBtn2.style.left=x+"px";
+noBtn2.style.top=y+"px";
+};
+
+story.appendChild(okBtn);
+story.appendChild(thinkBtn);
+story.appendChild(noBtn2);
+
+}, lines.length * 2000);
+}
+
+/* FIREWORKS */
+function fireworks(){
+for(let i=0;i<20;i++){
+let fire=document.createElement("div");
+fire.className="firework";
+fire.style.left=Math.random()*100+"vw";
+fire.style.top=Math.random()*100+"vh";
+document.body.appendChild(fire);
+setTimeout(()=>{fire.remove();},1000);
+}
+}
+
+</script>
+
+</body>
+</html>
